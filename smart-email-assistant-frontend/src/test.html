@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Test</title>
+</head>
+<body>
+    <h1>Test Email Generator</h1>
+    <button id="sendBtn">Generate Email</button>
+
+    <script>
+        document.getElementById("sendBtn").addEventListener("click", function() {
+            fetch("http://localhost:8080/api/email/generate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    subject: "Test Subject",
+                    body: "Hello, this is a test email"
+                })
+            })
+            .then(response => response.text())
+            .then(data => {
+                console.log("Response from backend:", data);
+                alert("Response: " + data);
+            })
+            .catch(error => {
+                console.error("Error:", error);
+            });
+        });
+    </script>
+</body>
+</html>
